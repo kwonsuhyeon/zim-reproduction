@@ -122,10 +122,23 @@ MicroMat-3K 평가와 비교 스크립트를 동시에 돌리자 SAM 인코더�
 
 ## MicroMat-3K 정량 평가
 
-`eval_micromat.py`로 실행한다. ZIM 저장소의 `script/evaluation.py`가 CUDA 전용이라 같은 절차를 CPU용으로 다시 작성했고, 지표 계산은 ZIM 저장소의 `eval/metric.py`를 그대로 불러 쓴다. 결과는 평가가 끝난 뒤 추가한다.
-
-```bash
+`eval_micromat.py`로 실행한다. ZIM 저장소의 `script/evaluation.py`가 CUDA 전용이라 같은 절차를 CPU용으로 다시 작성했고, 지표 계산은 ZIM 저장소의 `eval/metric.py`를 그대로 불러 쓴다. ```bash
 python eval_micromat.py --data-type fine --max-images 40
 ```
+
+fine-grained 라벨이 있는 이미지 202장에서 일정 간격으로 40장을 골라, 그 이미지의 라벨 139개를 평가했다. 논문은 750개 전체를 평가했으므로 아래는 부분 결과다. 지표는 모두 낮을수록 좋다.
+
+| 프롬프트 | 모델 | SAD (재현 / 논문) | MSE (재현 / 논문) | Grad (재현 / 논문) |
+|---|---|---|---|---|
+| 박스 | SAM | 47.225 / 36.086 | 14.454 / 11.057 | 14.790 / 14.867 |
+| 박스 | ZIM | 10.042 / 9.961 | 1.743 / 1.893 | 5.506 / 4.813 |
+| 점 | SAM | 80.774 / 68.076 | 25.918 / 21.651 | 16.167 / 16.496 |
+| 점 | ZIM | 40.686 / 31.286 | 10.240 / 8.213 | 6.181 / 5.324 |
+
+ZIM이 SAM보다 오차가 낮다는 순서는 두 프롬프트 모두 논문과 같다. ZIM 박스 프롬프트는 논문 값에 가깝고, 나머지 세 경우는 논문보다 오차가 높다. 평가한 라벨이 전체의 일부라 표본 구성의 영향일 수 있으며, 750개 전체를 평가해야 원인을 좁힐 수 있다.
+
+- 샘플별 결과: [`outputs/micromat3k_per_sample.csv`](outputs/micromat3k_per_sample.csv)
+- 로그: [`logs/20261202_132240_eval_micromat.log`](logs/20261202_132240_eval_micromat.log). 앞선 [`logs/20261202_130211_eval_micromat.log`](logs/20261202_130211_eval_micromat.log)는 메모리 확보를 위해 중간에 멈춘 실행이고, 같은 CSV에 이어서 기록했다.
+- 논문 값은 Table 1의 ViT-B, fine-grained 행이다.
 
 CPU 시간은 논문의 지연 시간(V100 GPU 기준 SAM 172.5 ms, ZIM 187.8 ms)과 직접 비교할 수 없다. ZIM은 ONNX 런타임으로, SAM은 PyTorch로 실행되어 실행 엔진부터 다르다.
