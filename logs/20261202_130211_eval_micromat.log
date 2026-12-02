@@ -1,0 +1,27 @@
+started       : 2026-12-02T13:02:11
+command       : python eval_micromat.py --data-type fine --max-images 40
+ZIM repo      : https://github.com/naver-ai/ZIM @ 392e613c8a3d395ce4dda3b51edb6dabc1fd0004
+platform      : Windows-10-10.0.26200-SP0
+python        : 3.9.10
+torch         : 2.8.0+cpu (cuda available: False)
+onnxruntime   : 1.19.2
+data root     : C:\Users\user\.cache\zim_data\MicroMat3K
+per-sample csv: C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\micromat3k_per_sample.csv
+device        : cpu
+models        : ['zim', 'sam'] | prompts: ['bbox', 'point'] | max images per type: 40
+[fine] 전체 이미지 202장 / 라벨 750개 중 이미지 40장 / 라벨 139개 평가
+[fine] 1/40 img/0002.png zim: encoder 30.0s, 10 predictions
+[fine] 1/40 img/0002.png sam: encoder 38.2s, 10 predictions
+[fine] 1/40 img/0002.png: 이미지 처리 156.8s (2040x1848, 라벨 5개)
+[fine] 2/40 img/0009.png zim: encoder 77.3s, 6 predictions
+[fine] 2/40 img/0009.png sam: encoder 51.4s, 6 predictions
+[fine] 2/40 img/0009.png: 이미지 처리 235.7s (2040x1524, 라벨 3개)
+[fine] 3/40 img/0016.png zim: encoder 30.7s, 4 predictions
+[fine] 3/40 img/0016.png sam: encoder 19.8s, 4 predictions
+[fine] 3/40 img/0016.png: 이미지 처리 75.5s (2040x1356, 라벨 2개)
+[fine] 4/40 img/0024.png zim: encoder 31.6s, 6 predictions
+[fine] 4/40 img/0024.png sam: encoder 69.1s, 6 predictions
+[fine] 4/40 img/0024.png: 이미지 처리 174.9s (2040x1356, 라벨 3개)
+[fine] 5/40 img/0033.png zim: encoder 29.8s, 8 predictions
+[fine] 5/40 img/0033.png sam: encoder 19.9s, 8 predictions
+[fine] 5/40 img/0033.png: 이미지 처리 134.2s (2040x1356, 라벨 4개)

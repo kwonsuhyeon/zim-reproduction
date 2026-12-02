@@ -1,0 +1,137 @@
+started       : 2026-12-02T13:22:40
+command       : python eval_micromat.py --data-type fine --max-images 40
+ZIM repo      : https://github.com/naver-ai/ZIM @ 392e613c8a3d395ce4dda3b51edb6dabc1fd0004
+platform      : Windows-10-10.0.26200-SP0
+python        : 3.9.10
+torch         : 2.8.0+cpu (cuda available: False)
+onnxruntime   : 1.19.2
+data root     : C:\Users\user\.cache\zim_data\MicroMat3K
+per-sample csv: C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\micromat3k_per_sample.csv
+device        : cpu
+models        : ['zim', 'sam'] | prompts: ['bbox', 'point'] | max images per type: 40
+[fine] 전체 이미지 202장 / 라벨 750개 중 이미지 40장 / 라벨 139개 평가
+[fine] 1/40 img/0002.png: 이미 완료, 건너뜀
+[fine] 2/40 img/0009.png: 이미 완료, 건너뜀
+[fine] 3/40 img/0016.png: 이미 완료, 건너뜀
+[fine] 4/40 img/0024.png: 이미 완료, 건너뜀
+[fine] 5/40 img/0033.png: 이미 완료, 건너뜀
+[fine] 6/40 img/0040.png zim: encoder 19.8s, 5 predictions
+[fine] 6/40 img/0040.png sam: encoder 20.6s, 18 predictions
+[fine] 6/40 img/0040.png: 이미지 처리 86.1s (2040x1356, 라벨 9개)
+[fine] 7/40 img/0053.png zim: encoder 21.4s, 22 predictions
+[fine] 7/40 img/0053.png sam: encoder 24.6s, 22 predictions
+[fine] 7/40 img/0053.png: 이미지 처리 173.2s (2040x1356, 라벨 11개)
+[fine] 8/40 img/0059.png zim: encoder 21.2s, 2 predictions
+[fine] 8/40 img/0059.png sam: encoder 13.1s, 2 predictions
+[fine] 8/40 img/0059.png: 이미지 처리 43.3s (1644x2040, 라벨 1개)
+[fine] 9/40 img/0069.png zim: encoder 14.0s, 6 predictions
+[fine] 9/40 img/0069.png sam: encoder 12.8s, 6 predictions
+[fine] 9/40 img/0069.png: 이미지 처리 47.2s (1248x2040, 라벨 3개)
+[fine] 10/40 img/0096.png zim: encoder 13.2s, 2 predictions
+[fine] 10/40 img/0096.png sam: encoder 12.3s, 2 predictions
+[fine] 10/40 img/0096.png: 이미지 처리 33.3s (2040x1356, 라벨 1개)
+[fine] 11/40 img/0118.png zim: encoder 17.4s, 2 predictions
+[fine] 11/40 img/0118.png sam: encoder 13.3s, 2 predictions
+[fine] 11/40 img/0118.png: 이미지 처리 39.8s (2040x1488, 라벨 1개)
+[fine] 12/40 img/0160.png zim: encoder 17.5s, 4 predictions
+[fine] 12/40 img/0160.png sam: encoder 16.2s, 4 predictions
+[fine] 12/40 img/0160.png: 이미지 처리 53.0s (2040x1356, 라벨 2개)
+[fine] 13/40 img/0186.png zim: encoder 22.9s, 4 predictions
+[fine] 13/40 img/0186.png sam: encoder 14.7s, 4 predictions
+[fine] 13/40 img/0186.png: 이미지 처리 56.0s (2040x1356, 라벨 2개)
+[fine] 14/40 img/0199.png zim: encoder 16.4s, 6 predictions
+[fine] 14/40 img/0199.png sam: encoder 13.7s, 6 predictions
+[fine] 14/40 img/0199.png: 이미지 처리 59.0s (2040x1548, 라벨 3개)
+[fine] 15/40 img/0224.png zim: encoder 15.9s, 6 predictions
+[fine] 15/40 img/0224.png sam: encoder 15.2s, 6 predictions
+[fine] 15/40 img/0224.png: 이미지 처리 61.2s (2040x1356, 라벨 3개)
+[fine] 16/40 img/0263.png zim: encoder 17.3s, 4 predictions
+[fine] 16/40 img/0263.png sam: encoder 13.5s, 4 predictions
+[fine] 16/40 img/0263.png: 이미지 처리 48.8s (2040x1332, 라벨 2개)
+[fine] 17/40 img/0275.png zim: encoder 14.4s, 2 predictions
+[fine] 17/40 img/0275.png sam: encoder 14.3s, 2 predictions
+[fine] 17/40 img/0275.png: 이미지 처리 36.3s (2040x1356, 라벨 1개)
+[fine] 18/40 img/0289.png zim: encoder 18.8s, 4 predictions
+[fine] 18/40 img/0289.png sam: encoder 22.3s, 4 predictions
+[fine] 18/40 img/0289.png: 이미지 처리 62.9s (1356x2040, 라벨 2개)
+[fine] 19/40 img/0295.png zim: encoder 18.5s, 6 predictions
+[fine] 19/40 img/0295.png sam: encoder 20.7s, 6 predictions
+[fine] 19/40 img/0295.png: 이미지 처리 80.7s (2040x1356, 라벨 3개)
+[fine] 20/40 img/0331.png zim: encoder 18.1s, 6 predictions
+[fine] 20/40 img/0331.png sam: encoder 16.4s, 6 predictions
+[fine] 20/40 img/0331.png: 이미지 처리 70.4s (1356x2040, 라벨 3개)
+[fine] 21/40 img/0361.png zim: encoder 19.0s, 4 predictions
+[fine] 21/40 img/0361.png sam: encoder 19.5s, 4 predictions
+[fine] 21/40 img/0361.png: 이미지 처리 67.8s (1536x2040, 라벨 2개)
+[fine] 22/40 img/0374.png zim: encoder 23.0s, 4 predictions
+[fine] 22/40 img/0374.png sam: encoder 24.4s, 4 predictions
+[fine] 22/40 img/0374.png: 이미지 처리 83.3s (1632x2040, 라벨 2개)
+[fine] 23/40 img/0422.png zim: encoder 28.8s, 4 predictions
+[fine] 23/40 img/0422.png sam: encoder 22.4s, 4 predictions
+[fine] 23/40 img/0422.png: 이미지 처리 80.4s (1356x2040, 라벨 2개)
+[fine] 24/40 img/0448.png zim: encoder 22.3s, 4 predictions
+[fine] 24/40 img/0448.png sam: encoder 23.9s, 4 predictions
+[fine] 24/40 img/0448.png: 이미지 처리 83.6s (2040x1536, 라벨 2개)
+[fine] 25/40 img/0465.png zim: encoder 24.2s, 20 predictions
+[fine] 25/40 img/0465.png sam: encoder 19.8s, 20 predictions
+[fine] 25/40 img/0465.png: 이미지 처리 164.3s (2040x1152, 라벨 10개)
+[fine] 26/40 img/0513.png zim: encoder 20.3s, 8 predictions
+[fine] 26/40 img/0513.png sam: encoder 14.8s, 8 predictions
+[fine] 26/40 img/0513.png: 이미지 처리 83.2s (2040x2040, 라벨 4개)
+[fine] 27/40 img/0547.png zim: encoder 16.9s, 6 predictions
+[fine] 27/40 img/0547.png sam: encoder 13.7s, 6 predictions
+[fine] 27/40 img/0547.png: 이미지 처리 57.0s (2040x1152, 라벨 3개)
+[fine] 28/40 img/0564.png zim: encoder 18.5s, 6 predictions
+[fine] 28/40 img/0564.png sam: encoder 16.6s, 6 predictions
+[fine] 28/40 img/0564.png: 이미지 처리 72.0s (2040x1608, 라벨 3개)
+[fine] 29/40 img/0581.png zim: encoder 16.6s, 6 predictions
+[fine] 29/40 img/0581.png sam: encoder 15.0s, 6 predictions
+[fine] 29/40 img/0581.png: 이미지 처리 57.8s (2040x1068, 라벨 3개)
+[fine] 30/40 img/0615.png zim: encoder 16.8s, 6 predictions
+[fine] 30/40 img/0615.png sam: encoder 14.9s, 6 predictions
+[fine] 30/40 img/0615.png: 이미지 처리 62.8s (1356x2040, 라벨 3개)
+[fine] 31/40 img/0628.png zim: encoder 16.8s, 4 predictions
+[fine] 31/40 img/0628.png sam: encoder 14.4s, 4 predictions
+[fine] 31/40 img/0628.png: 이미지 처리 52.7s (1632x2040, 라벨 2개)
+[fine] 32/40 img/0661.png zim: encoder 17.8s, 4 predictions
+[fine] 32/40 img/0661.png sam: encoder 14.1s, 4 predictions
+[fine] 32/40 img/0661.png: 이미지 처리 51.2s (2040x1296, 라벨 2개)
+[fine] 33/40 img/0670.png zim: encoder 16.7s, 2 predictions
+[fine] 33/40 img/0670.png sam: encoder 15.3s, 2 predictions
+[fine] 33/40 img/0670.png: 이미지 처리 42.5s (1356x2040, 라벨 1개)
+[fine] 34/40 img/0686.png zim: encoder 16.2s, 20 predictions
+[fine] 34/40 img/0686.png sam: encoder 14.8s, 20 predictions
+[fine] 34/40 img/0686.png: 이미지 처리 120.6s (2040x1356, 라벨 10개)
+[fine] 35/40 img/0700.png zim: encoder 16.0s, 2 predictions
+[fine] 35/40 img/0700.png sam: encoder 12.8s, 2 predictions
+[fine] 35/40 img/0700.png: 이미지 처리 37.5s (2040x1728, 라벨 1개)
+[fine] 36/40 img/0721.png zim: encoder 14.5s, 6 predictions
+[fine] 36/40 img/0721.png sam: encoder 12.6s, 6 predictions
+[fine] 36/40 img/0721.png: 이미지 처리 50.0s (2040x1356, 라벨 3개)
+[fine] 37/40 img/0740.png zim: encoder 14.6s, 2 predictions
+[fine] 37/40 img/0740.png sam: encoder 12.6s, 2 predictions
+[fine] 37/40 img/0740.png: 이미지 처리 34.8s (2040x1356, 라벨 1개)
+[fine] 38/40 img/0791.png zim: encoder 14.4s, 2 predictions
+[fine] 38/40 img/0791.png sam: encoder 14.9s, 2 predictions
+[fine] 38/40 img/0791.png: 이미지 처리 36.9s (2040x1356, 라벨 1개)
+[fine] 39/40 img/0832.png zim: encoder 14.6s, 6 predictions
+[fine] 39/40 img/0832.png sam: encoder 13.8s, 6 predictions
+[fine] 39/40 img/0832.png: 이미지 처리 50.9s (2040x1356, 라벨 3개)
+[fine] 40/40 img/0896.png zim: encoder 14.7s, 34 predictions
+[fine] 40/40 img/0896.png sam: encoder 12.9s, 34 predictions
+[fine] 40/40 img/0896.png: 이미지 처리 158.3s (2040x1356, 라벨 17개)
+
+=== MicroMat-3K 평가 요약 (ours = 이번 실행, paper = 논문 Table 1, ViT-B) ===
+model type    prompt src        N  imgs       SAD       MSE       MAE      Grad      Conn
+sam   fine    bbox   ours     139    40    47.225    14.454    16.295    14.790    47.326
+sam   fine    bbox   paper    750     -    36.086    11.057    12.714    14.867    35.834
+zim   fine    bbox   ours     139    40    10.042     1.743     3.450     5.506    10.044
+zim   fine    bbox   paper    750     -     9.961     1.893     3.426     4.813     9.655
+sam   fine    point  ours     139    40    80.774    25.918    27.759    16.167    80.509
+sam   fine    point  paper    750     -    68.076    21.651    23.307    16.496    67.730
+zim   fine    point  ours     139    40    40.686    10.240    13.351     6.181    41.162
+zim   fine    point  paper    750     -    31.286     8.213    10.740     5.324    31.009
+
+주의: ours 의 N 이 논문의 N 보다 작으면 일부 이미지만 평가한 부분 결과다.
+total time (s): 2419.5
+log file      : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\logs\20261202_132240_eval_micromat.log
