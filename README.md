@@ -91,4 +91,41 @@ ZIM 코드 위치는 `ZIM_REPO_DIR`, 가중치 위치는 `ZIM_WEIGHTS_DIR` 환�
 
 SAM 마스크는 나뭇잎 사이의 배경(건물)까지 전경으로 묶어, 새 배경에 합성하면 파란 건물이 함께 따라온다. ZIM 매트는 잎과 가지 사이의 틈을 분리해 합성 결과에 원래 배경이 거의 남지 않는다.
 
+### 2. 직접 찍은 사진 (하트 모양 은행나무), 점 프롬프트
+
+입력은 직접 찍은 사진에서 수관 부분만 잘라 1300×1080으로 줄인 `inputs/heart_tree_crop.jpg`이다. 전경 점 3개와 배경 점 2개를 주었다.
+
+![heart_tree_point](outputs/heart_tree_point_panel.png)
+
+로그: [`logs/20261202_132037_heart_tree_point.log`](logs/20261202_132037_heart_tree_point.log)
+
+| 항목 | SAM (ViT-B) | ZIM (ViT-B) |
+|---|---|---|
+| 0.05~0.95 사이 값을 갖는 픽셀 | 0.000% | 5.497% |
+| 전경 면적 | 64.78% | 62.93% |
+
+SAM은 가장자리 잎 사이의 하늘을 전경으로 묶어 합성 결과에 흰 하늘 조각이 남는다. ZIM은 잎 사이 틈을 분리한다.
+
+### 3. 같은 사진, 박스 프롬프트 (잘 안 된 사례)
+
+박스를 이미지 거의 전체(40, 20, 1290, 1075)로 주었다.
+
+![heart_tree_box](outputs/heart_tree_box_panel.png)
+
+로그: [`logs/20261202_131817_heart_tree_box.log`](logs/20261202_131817_heart_tree_box.log)
+
+ZIM 매트에서 0.05~0.95 사이 값을 갖는 픽셀이 87.911%였다. 하늘 영역이 0으로 떨어지지 않고 반투명하게 남아 합성 결과가 뿌옇게 번졌다. 박스가 이미지 대부분을 덮은 것이 원인으로 보이지만, 박스 크기를 바꿔 가며 확인하지는 않았다.
+
+### 실행 중 생긴 문제
+
+MicroMat-3K 평가와 비교 스크립트를 동시에 돌리자 SAM 인코더에서 access violation으로 프로세스가 종료됐다(여유 메모리 3.2 GB). 평가를 멈추고 다시 실행하니 정상 동작했다. 메모리 15.7 GB 환경에서는 두 실행을 겹치지 않는 편이 안전하다.
+
+## MicroMat-3K 정량 평가
+
+`eval_micromat.py`로 실행한다. ZIM 저장소의 `script/evaluation.py`가 CUDA 전용이라 같은 절차를 CPU용으로 다시 작성했고, 지표 계산은 ZIM 저장소의 `eval/metric.py`를 그대로 불러 쓴다. 결과는 평가가 끝난 뒤 추가한다.
+
+```bash
+python eval_micromat.py --data-type fine --max-images 40
+```
+
 CPU 시간은 논문의 지연 시간(V100 GPU 기준 SAM 172.5 ms, ZIM 187.8 ms)과 직접 비교할 수 없다. ZIM은 ONNX 런타임으로, SAM은 PyTorch로 실행되어 실행 엔진부터 다르다.

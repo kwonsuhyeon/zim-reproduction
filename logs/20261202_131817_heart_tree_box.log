@@ -1,0 +1,22 @@
+started       : 2026-12-02T13:18:17
+command       : python run_compare.py --image inputs\heart_tree_crop.jpg --box 40 20 1290 1075 --zoom 90 40 390 340 --bg-color 230 120 40 --name heart_tree_box
+ZIM repo      : https://github.com/naver-ai/ZIM @ 392e613c8a3d395ce4dda3b51edb6dabc1fd0004
+platform      : Windows-10-10.0.26200-SP0
+processor     : Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+python        : 3.9.10
+torch         : 2.8.0+cpu (cuda available: False)
+onnxruntime   : 1.19.2 (providers: ['AzureExecutionProvider', 'CPUExecutionProvider'])
+zim ckpt      : C:\Users\user\.cache\zim_weights\zim_vit_b_2043
+sam ckpt      : C:\Users\user\.cache\zim_weights\sam_vit_b_01ec64.pth
+image         : inputs\heart_tree_crop.jpg (1300x1080)
+box prompt    : [40.0, 20.0, 1290.0, 1075.0]
+point prompts : None
+device        : cpu
+ZIM time (s)  : load 3.29 | encoder 16.53 | decoder 1.674
+SAM time (s)  : load 1.95 | encoder 51.48 | decoder 0.464
+ZIM output    : min 0.000 max 0.991 | foreground area 67.75% | fractional(0.05~0.95) pixels 87.911%
+SAM output    : min 0.000 max 1.000 | foreground area 64.73% | fractional(0.05~0.95) pixels 0.000%
+zoom region   : [90, 40, 390, 340]
+saved         : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\heart_tree_box_panel.png
+total time (s): 81.2
+log file      : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\logs\20261202_131817_heart_tree_box.log
