@@ -1,0 +1,24 @@
+# 비밀 값
+.env
+*.key
+*.token
+
+# 가중치·데이터 (용량이 커서 저장소에 올리지 않음)
+*.onnx
+*.pth
+*.pt
+*.tar
+data/
+weights/
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 편집기·OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

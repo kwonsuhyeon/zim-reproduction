@@ -1,0 +1,94 @@
+# ZIM 재현 실험
+
+지능형영상시스템 기말 발표용으로 아래 논문의 공개 코드와 가중치를 직접 실행한 기록이다.
+이 저장소에는 실행 스크립트, 실행 로그, 출력 이미지만 있다. 모델 코드와 가중치는 원 저자의 것이며 여기에 포함하지 않았다.
+
+## 원 논문과 출처
+
+- 논문: Beomyoung Kim, Chanyong Shin, Joonhyun Jeong, Hyungsik Jung, Se-Yun Lee, Sewhan Chun, Dong-Hyun Hwang, Joonsang Yu. **ZIM: Zero-Shot Image Matting for Anything.** ICCV 2025 (Highlight). [arXiv:2411.00626](https://arxiv.org/abs/2411.00626)
+- 공식 코드: <https://github.com/naver-ai/ZIM> (커밋 `392e613c8a3d395ce4dda3b51edb6dabc1fd0004`, CC BY-NC 4.0)
+- ZIM 가중치: <https://huggingface.co/naver-iv/zim-anything-vitb> (`zim_vit_b_2043`)
+- 비교 대상: Segment Anything (Kirillov et al., ICCV 2023), <https://github.com/facebookresearch/segment-anything>, 가중치 `sam_vit_b_01ec64.pth`
+- `outputs/`의 `example1_*` 이미지는 ZIM 저장소의 `demo/examples/examples_example1.jpg`를 입력으로 만든 것이다.
+
+```bibtex
+@InProceedings{Kim_2025_ICCV,
+  author    = {Kim, Beomyoung and Shin, Chanyong and Jeong, Joonhyun and Jung, Hyungsik and Lee, Se-Yun and Chun, Sewhan and Hwang, Dong-Hyun and Yu, Joonsang},
+  title     = {ZIM: Zero-Shot Image Matting for Anything},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2025}
+}
+```
+
+## 실행 환경
+
+| 항목 | 값 |
+|---|---|
+| OS | Windows 11 (10.0.26200) |
+| CPU | Intel 12세대 (논리 코어 16개), 메모리 15.7 GB |
+| GPU | 없음 (Intel Iris Xe 내장 그래픽, CUDA 미사용) |
+| Python | 3.9.10 |
+| PyTorch | 2.8.0+cpu |
+| onnxruntime | 1.19.2 (CPUExecutionProvider) |
+
+전체 패키지 목록은 [`logs/environment.txt`](logs/environment.txt)에 있다.
+
+## 설치하면서 고친 점
+
+1. ZIM의 `requirements.txt`는 `onnxruntime-gpu==1.17.0`을 고정한다. GPU가 없는 환경이라 CPU용 `onnxruntime`으로 바꿔 설치했다.
+2. ZIM의 `script/amg.py`와 `script/evaluation.py`는 `.cuda()`를 직접 호출해 CPU에서 실행되지 않는다. `ZimPredictor`를 직접 호출하는 `run_compare.py`를 따로 작성했다.
+3. ZIM README에 Python·PyTorch 버전이 적혀 있지 않아 위 표의 버전으로 맞췄다.
+
+## 실행 방법
+
+```bash
+# 1) ZIM 공식 코드를 이 저장소 옆에 내려받기
+git clone https://github.com/naver-ai/ZIM.git ../ZIM
+
+# 2) 의존성 설치 (CPU 기준)
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install onnxruntime onnx opencv-python easydict huggingface_hub matplotlib tqdm \
+    git+https://github.com/facebookresearch/segment-anything.git
+
+# 3) 가중치 내려받기 (기본 위치: ~/.cache/zim_weights, ZIM_WEIGHTS_DIR 로 변경 가능)
+python download_weights.py
+
+# 4) 실행 환경 기록
+python collect_env.py
+
+# 5) SAM과 ZIM 비교 실행
+python run_compare.py --image ../ZIM/demo/examples/examples_example1.jpg \
+    --box 80 190 400 560 --zoom 280 250 400 370 --name example1_tree_box
+```
+
+ZIM 코드 위치는 `ZIM_REPO_DIR`, 가중치 위치는 `ZIM_WEIGHTS_DIR` 환경변수로 바꿀 수 있다.
+
+## 파일 구성
+
+| 경로 | 내용 |
+|---|---|
+| `run_compare.py` | 같은 이미지와 프롬프트로 SAM 마스크와 ZIM 매트를 뽑고, `C = αF + (1−α)B`로 새 배경에 합성해 비교 그림을 저장 |
+| `download_weights.py` | ZIM(ViT-B)과 SAM(ViT-B) 가중치 내려받기 |
+| `collect_env.py` | 실행 환경을 `logs/environment.txt`에 기록 |
+| `logs/` | 실행마다 `<날짜_시각>_<이름>.log` 생성 (명령어, ZIM 커밋, 환경, 프롬프트, 소요 시간, 출력값 통계) |
+| `outputs/` | 프롬프트 표시 이미지, SAM 마스크, ZIM 매트, 합성 결과, 비교 그림 |
+
+## 실행 결과
+
+### 1. 논문 저장소 예제 이미지, 박스 프롬프트
+
+![example1](outputs/example1_tree_box_panel.png)
+
+로그: [`logs/20261202_125021_example1_tree_box.log`](logs/20261202_125021_example1_tree_box.log)
+
+| 항목 | SAM (ViT-B) | ZIM (ViT-B) |
+|---|---|---|
+| 출력 | 이진 마스크 | 알파 매트 |
+| 0.05~0.95 사이 값을 갖는 픽셀 | 0.000% | 8.503% |
+| 전경 면적 | 17.03% | 12.74% |
+| 인코더 시간 (CPU) | 74.76 s | 31.22 s |
+| 디코더 시간 (CPU) | 0.645 s | 3.756 s |
+
+SAM 마스크는 나뭇잎 사이의 배경(건물)까지 전경으로 묶어, 새 배경에 합성하면 파란 건물이 함께 따라온다. ZIM 매트는 잎과 가지 사이의 틈을 분리해 합성 결과에 원래 배경이 거의 남지 않는다.
+
+CPU 시간은 논문의 지연 시간(V100 GPU 기준 SAM 172.5 ms, ZIM 187.8 ms)과 직접 비교할 수 없다. ZIM은 ONNX 런타임으로, SAM은 PyTorch로 실행되어 실행 엔진부터 다르다.
