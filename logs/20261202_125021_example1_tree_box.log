@@ -1,0 +1,22 @@
+started       : 2026-12-02T12:50:21
+command       : python run_compare.py --image ..\ZIM\demo\examples\examples_example1.jpg --box 80 190 400 560 --zoom 280 250 400 370 --name example1_tree_box
+ZIM repo      : https://github.com/naver-ai/ZIM @ 392e613c8a3d395ce4dda3b51edb6dabc1fd0004
+platform      : Windows-10-10.0.26200-SP0
+processor     : Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+python        : 3.9.10
+torch         : 2.8.0+cpu (cuda available: False)
+onnxruntime   : 1.19.2 (providers: ['AzureExecutionProvider', 'CPUExecutionProvider'])
+zim ckpt      : C:\Users\user\.cache\zim_weights\zim_vit_b_2043
+sam ckpt      : C:\Users\user\.cache\zim_weights\sam_vit_b_01ec64.pth
+image         : ..\ZIM\demo\examples\examples_example1.jpg (480x720)
+box prompt    : [80.0, 190.0, 400.0, 560.0]
+point prompts : None
+device        : cpu
+ZIM time (s)  : load 4.92 | encoder 31.22 | decoder 3.756
+SAM time (s)  : load 5.83 | encoder 74.76 | decoder 0.645
+ZIM output    : min 0.000 max 1.000 | foreground area 12.74% | fractional(0.05~0.95) pixels 8.503%
+SAM output    : min 0.000 max 1.000 | foreground area 17.03% | fractional(0.05~0.95) pixels 0.000%
+zoom region   : [280, 250, 400, 370]
+saved         : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\example1_tree_box_panel.png
+total time (s): 122.5
+log file      : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\logs\20261202_125021_example1_tree_box.log
