@@ -1,0 +1,8 @@
+command : python box_sweep_tiles.py --image inputs/heart_tree_crop.jpg  (ZIM ViT-B, ZIM repo 392e613, image 1300x1080)
+1 [50, 90, 1275, 1010] fractional 5.59% margin(L,T,R,B) 50 90 25 70
+2 [46, 62, 1281, 1036] fractional 5.52% margin(L,T,R,B) 46 62 19 44
+3 [42, 34, 1287, 1062] fractional 5.71% margin(L,T,R,B) 42 34 13 18
+4 [40, 25, 1288, 1069] fractional 9.09% margin(L,T,R,B) 40 25 12 11
+5 [40, 22, 1289, 1072] fractional 11.83% margin(L,T,R,B) 40 22 11 8
+6 [40, 20, 1290, 1075] fractional 87.91% margin(L,T,R,B) 40 20 10 5
+note: box_sweep.py 는 보간 좌표를 실수로 넣어 4·5번 값이 5.80%, 9.23%로 조금 다름

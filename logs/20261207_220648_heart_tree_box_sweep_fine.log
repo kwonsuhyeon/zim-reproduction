@@ -1,0 +1,13 @@
+started   : 2026-12-07T22:06:48
+command   : python box_sweep.py --image inputs/heart_tree_crop.jpg --tight 42 34 1287 1062 --wide 40 20 1290 1075 --steps 6 --name heart_tree_box_sweep_fine
+ZIM repo  : 392e613c8a3d395ce4dda3b51edb6dabc1fd0004
+image     : inputs/heart_tree_crop.jpg (1300x1080)
+encoder   : 16.20s
+t     box                         box/image area  fg area  fractional(0.05~0.95)
+0.0  [42, 34, 1287, 1062]           91.2%         63.0%     5.71%
+0.2  [41, 31, 1287, 1064]           91.7%         63.0%     5.74%
+0.4  [41, 28, 1288, 1067]           92.3%         63.1%     5.73%
+0.6  [40, 25, 1288, 1069]           92.8%         63.1%     5.80%
+0.8  [40, 22, 1289, 1072]           93.4%         63.3%     9.23%
+1.0  [40, 20, 1290, 1075]           93.9%         67.7%    87.91%
+saved     : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\heart_tree_box_sweep_fine_strip.png
