@@ -1,0 +1,29 @@
+started       : 2026-12-07T14:05:29
+command       : python analyze_subset.py
+csv           : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\micromat3k_per_sample.csv
+bootstrap     : 10000회, seed 0, 백분위수 95% 구간
+
+=== 1. 평균의 95% 신뢰구간과 논문 값 ===
+prompt model metric    N      mean    median    CI low   CI high     paper  구간 안  상위5개 비중
+박스     SAM   SAD     139    47.225     4.288    19.198    86.731    36.086  예       69.9%
+박스     SAM   MSE     139    14.454     0.844     5.474    27.144    11.057  예       73.0%
+박스     SAM   Grad    139    14.790     5.807    10.657    20.257    14.867  예       31.0%
+박스     ZIM   SAD     139    10.042     1.861     5.513    16.844     9.961  예       50.4%
+박스     ZIM   MSE     139     1.743     0.230     0.878     2.905     1.893  예       60.0%
+박스     ZIM   Grad    139     5.506     2.165     3.511     8.879     4.813  예       37.1%
+점      SAM   SAD     139    80.774     6.595    41.924   130.942    68.076  예       56.3%
+점      SAM   MSE     139    25.918     1.709    13.040    42.279    21.651  예       56.7%
+점      SAM   Grad    139    16.167     7.266    11.819    22.058    16.496  예       30.0%
+점      ZIM   SAD     139    40.686     3.470    15.724    77.870    31.286  예       70.6%
+점      ZIM   MSE     139    10.240     0.372     3.319    21.127     8.213  예       78.3%
+점      ZIM   Grad    139     6.181     2.381     4.019     9.714     5.324  예       37.0%
+
+=== 2. 같은 샘플에서 ZIM과 SAM 비교 (차이 = SAM - ZIM, 양수면 ZIM이 낮음) ===
+prompt metric    N     ZIM이 낮은 샘플      차이 평균    CI low   CI high
+박스     SAD     139    123 ( 88.5%)     37.182    12.252    71.492
+박스     MSE     139    126 ( 90.6%)     12.712     4.222    24.480
+박스     Grad    139    139 (100.0%)      9.284     6.823    12.166
+점      SAD     139    117 ( 84.2%)     40.088    14.995    72.103
+점      MSE     139    120 ( 86.3%)     15.678     6.337    28.484
+점      Grad    139    136 ( 97.8%)      9.986     7.350    13.092
+log file      : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\logs\20261207_140529_analyze_subset.log

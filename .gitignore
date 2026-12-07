@@ -22,3 +22,6 @@ venv/
 .idea/
 Thumbs.db
 .DS_Store
+
+# 길거리가 찍힌 원본 사진 실행은 공개하지 않는다
+*heart_tree_full*

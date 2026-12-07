@@ -1,0 +1,22 @@
+started       : 2026-12-07T14:03:18
+command       : python run_compare.py --image inputs/heart_tree_crop.jpg --box 50 90 1275 1010 --zoom 90 40 390 340 --bg-color 230 120 40 --name heart_tree_tightbox
+ZIM repo      : https://github.com/naver-ai/ZIM @ 392e613c8a3d395ce4dda3b51edb6dabc1fd0004
+platform      : Windows-10-10.0.26200-SP0
+processor     : Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+python        : 3.9.10
+torch         : 2.8.0+cpu (cuda available: False)
+onnxruntime   : 1.19.2 (providers: ['AzureExecutionProvider', 'CPUExecutionProvider'])
+zim ckpt      : C:\Users\user\.cache\zim_weights\zim_vit_b_2043
+sam ckpt      : C:\Users\user\.cache\zim_weights\sam_vit_b_01ec64.pth
+image         : inputs/heart_tree_crop.jpg (1300x1080)
+box prompt    : [50.0, 90.0, 1275.0, 1010.0]
+point prompts : None
+device        : cpu
+ZIM time (s)  : load 2.31 | encoder 16.07 | decoder 1.323
+SAM time (s)  : load 3.29 | encoder 43.64 | decoder 0.609
+ZIM output    : min 0.000 max 1.000 | foreground area 62.89% | fractional(0.05~0.95) pixels 5.593%
+SAM output    : min 0.000 max 1.000 | foreground area 63.01% | fractional(0.05~0.95) pixels 0.000%
+zoom region   : [90, 40, 390, 340]
+saved         : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\outputs\heart_tree_tightbox_panel.png
+total time (s): 73.8
+log file      : C:\Users\user\Dropbox\2026_phd\IntelligentImageProcessing\repro\logs\20261207_140318_heart_tree_tightbox.log
